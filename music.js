@@ -6,8 +6,7 @@
 (() => {
   "use strict";
 
-  const BPM = 124;
-  const SIXTEENTH = 60 / BPM / 4; // ~0.12097s
+  const DEFAULT_BPM = 124;
 
   // MIDI note helper -> Hz
   function midiToFreq(midi) {
@@ -72,11 +71,22 @@
       this.isPlaying = true;
       this.currentElapsed = 0;
       this.gameMode = false;
+      this.bpm = DEFAULT_BPM;
+      this.sixteenth = 60 / this.bpm / 4;
 
       this.schedulerTimer = null;
       this.nextStepTime = 0;
       this.stepIndex = 0;
       this.fadeMultiplier = 1.0;
+    }
+
+    setTempo(bpm) {
+      const clamped = Math.max(96, Math.min(150, Number(bpm) || DEFAULT_BPM));
+      this.bpm = clamped;
+      this.sixteenth = 60 / this.bpm / 4;
+      if (this.delayNode && this.ctx) {
+        this.delayNode.delayTime.setTargetAtTime(this.sixteenth * 3, this.ctx.currentTime, 0.05);
+      }
     }
 
     setGameMode(active) {
@@ -103,7 +113,7 @@
 
       // Synced dotted-8th stereo-ish echo for lead & chimes
       this.delayNode = this.ctx.createDelay(1.0);
-      this.delayNode.delayTime.value = SIXTEENTH * 3;
+      this.delayNode.delayTime.value = this.sixteenth * 3;
       this.delayFeedback = this.ctx.createGain();
       this.delayFeedback.gain.value = 0.28;
       this.delayWet = this.ctx.createGain();
@@ -221,7 +231,7 @@
       while (this.nextStepTime < this.ctx.currentTime + lookAhead) {
         const offset = Math.max(0, this.nextStepTime - this.ctx.currentTime);
         this.scheduleStep(this.stepIndex, this.nextStepTime, this.currentElapsed + offset);
-        this.nextStepTime += SIXTEENTH;
+        this.nextStepTime += this.sixteenth;
         this.stepIndex++;
       }
     }
@@ -243,7 +253,7 @@
       if (stepInBar === 0) {
         const padCutoff = isFinale ? 2100 : isQuotes ? 1350 : 950;
         const padVol = isFinale ? 0.16 : isCountdown ? 0.11 : 0.13;
-        this.playPadChord(chord.notes, time, SIXTEENTH * 16.5, padVol, padCutoff);
+        this.playPadChord(chord.notes, time, this.sixteenth * 16.5, padVol, padCutoff);
       }
 
       // 2. Intro Sparkling Arpeggio (0:00 - 0:07.5) & Finale Shimmer Arp
@@ -301,13 +311,13 @@
         const bassOffset = BASS_PATTERN[stepInBar];
         if (bassOffset !== null) {
           const freq = midiToFreq(chord.bass + bassOffset);
-          this.playBass(freq, time, SIXTEENTH * 1.4, isFinale ? 0.28 : 0.22);
+          this.playBass(freq, time, this.sixteenth * 1.4, isFinale ? 0.28 : 0.22);
         }
       } else if (isCountdown && stepInBar % 2 === 0) {
         // Driving 8th-note suspense bass during countdown
         const riseOffset = showSec > 56 ? 2 : 0;
         const freq = midiToFreq(45 + riseOffset);
-        this.playBass(freq, time, SIXTEENTH * 1.2, 0.2);
+        this.playBass(freq, time, this.sixteenth * 1.2, 0.2);
       }
 
       // 8. Catchy Melodic Hook (Quotes & Euphoric Finale Drop)
@@ -594,6 +604,175 @@
       osc.start(now);
       osc.stop(now + 0.27);
     }
+
+    // ------------------------------------------------------------------------
+    // Offline 44.1kHz 16-bit Stereo PCM WAV Renderer for Tesla Model 3 USB
+    // Tesla Light Show requires exact 44.1 kHz audio so .wav & .fseq stay synced
+    // ------------------------------------------------------------------------
+    async renderTeslaWavBlob(durationSec = 72.0) {
+      const OfflineCtx = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+      if (!OfflineCtx) {
+        throw new Error("OfflineAudioContext is not supported in this browser.");
+      }
+
+      const sampleRate = 44100;
+      const totalSamples = Math.ceil(durationSec * sampleRate);
+      const offlineCtx = new OfflineCtx(2, totalSamples, sampleRate);
+
+      // Build isolated offline synth engine instance sharing the exact same patch graph
+      const offline = new NewYearMusicEngine();
+      offline.bpm = this.bpm;
+      offline.sixteenth = 60 / this.bpm / 4;
+      offline.ctx = offlineCtx;
+      offline.enabled = true;
+      offline.gameMode = false;
+
+      offline.masterGain = offlineCtx.createGain();
+      offline.masterGain.gain.setValueAtTime(0.84, 0);
+      offline.masterGain.gain.setValueAtTime(0.84, Math.max(0.1, durationSec - 1.5));
+      offline.masterGain.gain.linearRampToValueAtTime(0.0001, durationSec);
+
+      offline.compressor = offlineCtx.createDynamicsCompressor();
+      offline.compressor.threshold.value = -14;
+      offline.compressor.knee.value = 18;
+      offline.compressor.ratio.value = 6;
+      offline.compressor.attack.value = 0.005;
+      offline.compressor.release.value = 0.14;
+
+      offline.delayNode = offlineCtx.createDelay(1.0);
+      offline.delayNode.delayTime.value = offline.sixteenth * 3;
+      offline.delayFeedback = offlineCtx.createGain();
+      offline.delayFeedback.gain.value = 0.26;
+      offline.delayWet = offlineCtx.createGain();
+      offline.delayWet.gain.value = 0.22;
+
+      const delayFilter = offlineCtx.createBiquadFilter();
+      delayFilter.type = "lowpass";
+      delayFilter.frequency.value = 2800;
+
+      offline.delayNode.connect(delayFilter);
+      delayFilter.connect(offline.delayFeedback);
+      offline.delayFeedback.connect(offline.delayNode);
+      delayFilter.connect(offline.delayWet);
+      offline.delayWet.connect(offline.masterGain);
+
+      offline.masterGain.connect(offline.compressor);
+      offline.compressor.connect(offlineCtx.destination);
+
+      // Deterministic noise buffer for percussion & risers
+      offline.noiseBuffer = offlineCtx.createBuffer(1, sampleRate, sampleRate);
+      const noiseData = offline.noiseBuffer.getChannelData(0);
+      let seed = 20270101;
+      for (let i = 0; i < sampleRate; i++) {
+        seed = (seed * 1664525 + 1013904223) >>> 0;
+        noiseData[i] = (seed / 0xffffffff) * 2 - 1;
+      }
+
+      // Schedule every 16th-note groove step across the entire duration
+      const stepDur = offline.sixteenth;
+      const totalSteps = Math.floor((durationSec - 0.15) / stepDur);
+      for (let s = 0; s < totalSteps; s++) {
+        const t = s * stepDur;
+        offline.scheduleStep(s, t, t);
+      }
+
+      // Schedule bridge riser (47.0s)
+      if (durationSec > 47.0) {
+        offline.scheduleRiserAt(47.0, 2.7);
+      }
+
+      // Schedule 10 -> 1 countdown chimes (50.0s .. 59.0s)
+      const countdownFreqs = [392.0, 415.3, 440.0, 466.16, 493.88, 523.25, 587.33, 659.25, 739.99, 880.0];
+      countdownFreqs.forEach((freq, idx) => {
+        const t = 50.0 + idx;
+        if (t < durationSec - 0.5) {
+          offline.playPluck(freq, t, 0.55, 0.24, 5500);
+          offline.playPluck(freq * 2, t, 0.35, 0.1, 6500);
+        }
+      });
+
+      // Schedule final 3-2-1 riser (57.0s) & 2027 Grand Finale Fanfare (60.0s)
+      if (durationSec > 57.0) {
+        offline.scheduleRiserAt(57.0, 2.8);
+      }
+      if (durationSec > 60.0) {
+        const fanfare = [523.25, 659.25, 783.99, 1046.5, 1318.51];
+        fanfare.forEach((f, idx) => {
+          offline.playSuperLead(f, 60.0 + idx * 0.085, 0.85, 0.16);
+        });
+      }
+
+      const rendered = await offlineCtx.startRendering();
+      return encodeWav16BitStereo(rendered);
+    }
+
+    scheduleRiserAt(startTime, durationSec) {
+      if (!this.noiseBuffer || !this.ctx) return;
+      const src = this.ctx.createBufferSource();
+      src.buffer = this.noiseBuffer;
+      src.loop = true;
+
+      const filter = this.ctx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.frequency.setValueAtTime(300, startTime);
+      filter.frequency.exponentialRampToValueAtTime(4200, startTime + durationSec);
+      filter.Q.value = 3.2;
+
+      const gain = this.ctx.createGain();
+      gain.gain.setValueAtTime(0.001, startTime);
+      gain.gain.exponentialRampToValueAtTime(0.18, startTime + durationSec * 0.92);
+      gain.gain.exponentialRampToValueAtTime(0.001, startTime + durationSec);
+
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(this.masterGain);
+      src.start(startTime);
+      src.stop(startTime + durationSec + 0.05);
+    }
+  }
+
+  function encodeWav16BitStereo(audioBuffer) {
+    const numChannels = 2;
+    const sampleRate = audioBuffer.sampleRate;
+    const numFrames = audioBuffer.length;
+    const bytesPerSample = 2;
+    const blockAlign = numChannels * bytesPerSample;
+    const dataSize = numFrames * blockAlign;
+    const buffer = new ArrayBuffer(44 + dataSize);
+    const view = new DataView(buffer);
+
+    const writeStr = (offset, str) => {
+      for (let i = 0; i < str.length; i++) {
+        view.setUint8(offset + i, str.charCodeAt(i));
+      }
+    };
+
+    writeStr(0, "RIFF");
+    view.setUint32(4, 36 + dataSize, true);
+    writeStr(8, "WAVE");
+    writeStr(12, "fmt ");
+    view.setUint32(16, 16, true); // PCM chunk size
+    view.setUint16(20, 1, true);  // AudioFormat = 1 (PCM)
+    view.setUint16(22, numChannels, true);
+    view.setUint32(24, sampleRate, true);
+    view.setUint32(28, sampleRate * blockAlign, true);
+    view.setUint16(32, blockAlign, true);
+    view.setUint16(34, 16, true); // BitsPerSample
+    writeStr(36, "data");
+    view.setUint32(40, dataSize, true);
+
+    const left = audioBuffer.getChannelData(0);
+    const right = audioBuffer.numberOfChannels > 1 ? audioBuffer.getChannelData(1) : left;
+    let offset = 44;
+    for (let i = 0; i < numFrames; i++) {
+      const l = Math.max(-1, Math.min(1, left[i]));
+      const r = Math.max(-1, Math.min(1, right[i]));
+      view.setInt16(offset, l < 0 ? l * 0x8000 : l * 0x7fff, true);
+      view.setInt16(offset + 2, r < 0 ? r * 0x8000 : r * 0x7fff, true);
+      offset += 4;
+    }
+
+    return new Blob([buffer], { type: "audio/wav" });
   }
 
   window.NewYearMusicEngine = NewYearMusicEngine;

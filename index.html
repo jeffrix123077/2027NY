@@ -37,16 +37,16 @@
     <section id="scene-intro" class="scene" aria-label="Welcome 2027 Intro">
       <div class="eyebrow-pill">
         <span class="pulse-dot"></span>
-        <span>NEW YEAR CELEBRATION</span>
+        <span id="intro-badge-text">NEW YEAR CELEBRATION</span>
       </div>
       <div class="intro-year-morph">
-        <span class="year-old">2026</span>
+        <span class="year-old" id="intro-old-year">2026</span>
         <span class="year-arrow" aria-hidden="true">&rarr;</span>
-        <span class="year-new">2027</span>
+        <span class="year-new" id="intro-new-year">2027</span>
       </div>
-      <h1 class="intro-headline">A New Horizon Awaits</h1>
+      <h1 class="intro-headline" id="intro-headline-text">A New Horizon Awaits</h1>
       <div class="luminous-divider"></div>
-      <p class="intro-sub">Sit back, relax, and step into an extraordinary year.</p>
+      <p class="intro-sub" id="intro-sub-text">Sit back, relax, and step into an extraordinary year.</p>
     </section>
 
     <!-- ACTS 1-4: INSPIRING QUOTES (0:07.5 - 0:47.0) -->
@@ -67,13 +67,13 @@
         <span class="ring r2"></span>
         <span class="ring r3"></span>
       </div>
-      <p class="bridge-kicker">THE MOMENT HAS ARRIVED</p>
-      <h2 class="bridge-title">Get Ready for <span class="gradient-text">2027</span></h2>
+      <p class="bridge-kicker" id="bridge-kicker-text">THE MOMENT HAS ARRIVED</p>
+      <h2 class="bridge-title" id="bridge-title-text">Get Ready for <span class="gradient-text">2027</span></h2>
     </section>
 
     <!-- ACT 6: FINAL 10-SECOND COUNTDOWN (0:50.0 - 1:00.0) -->
     <section id="scene-countdown" class="scene" aria-label="Countdown to 2027">
-      <p class="countdown-label">COUNTING DOWN TO 2027</p>
+      <p class="countdown-label" id="countdown-label-text">COUNTING DOWN TO 2027</p>
       <div class="countdown-dial">
         <svg class="countdown-svg" viewBox="0 0 260 260" aria-hidden="true">
           <defs>
@@ -95,16 +95,16 @@
 
     <!-- ACT 7: GRAND FINALE (1:00+) -->
     <section id="scene-finale" class="scene" aria-label="Happy New Year 2027">
-      <div class="finale-eyebrow">WELCOME TO THE FUTURE</div>
-      <h1 class="finale-title">HAPPY NEW YEAR</h1>
-      <div class="finale-year" data-text="2027">2027</div>
-      <p class="finale-message">
+      <div class="finale-eyebrow" id="finale-eyebrow-text">WELCOME TO THE FUTURE</div>
+      <h1 class="finale-title" id="finale-title-text">HAPPY NEW YEAR</h1>
+      <div class="finale-year" id="finale-year-text" data-text="2027">2027</div>
+      <p class="finale-message" id="finale-message-text">
         May your year shine with bold dreams, boundless joy, and unforgettable miles ahead.
       </p>
 
       <div class="creator-credit">
         <span class="credit-spark" aria-hidden="true">&#10022;</span>
-        <span>Created by <strong>Jeffrey Yambao</strong></span>
+        <span>Created by <strong id="creator-name-text">Jeffrey Yambao</strong></span>
         <span class="credit-spark" aria-hidden="true">&#10022;</span>
       </div>
 
@@ -127,12 +127,36 @@
           <span>Replay Show</span>
         </button>
 
+        <button id="btn-finale-studio" class="glass-cta glass-cta-studio" type="button">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20h9" />
+            <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5z" />
+          </svg>
+          <span>Edit Video</span>
+        </button>
+
+        <button id="btn-finale-lightshow" class="glass-cta glass-cta-tesla" type="button">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+          </svg>
+          <span>Model 3 Light Show</span>
+        </button>
+
         <button id="btn-finale-export" class="glass-cta glass-cta-accent" type="button">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polygon points="23 7 16 12 23 17 23 7" />
             <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
           </svg>
           <span>Export Video</span>
+        </button>
+
+        <button id="btn-finale-tutorial" class="glass-cta" type="button">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+          <span>Guide</span>
         </button>
       </div>
       <div class="finale-live-clock" id="finale-live-clock" aria-live="polite"></div>
@@ -151,7 +175,7 @@
   <!-- Auto-hiding Tesla & Mobile HUD -->
   <header id="hud" class="hud visible" aria-label="Playback Controls">
     <div class="hud-left">
-      <span class="hud-brand">2027</span>
+      <span class="hud-brand" id="hud-brand">2027</span>
       <span class="hud-timer" id="hud-timer">00:00 / 01:00</span>
     </div>
     <div class="hud-controls">
@@ -194,6 +218,19 @@
         </svg>
       </button>
 
+      <button id="btn-lightshow" class="hud-btn hud-btn-tesla" type="button" title="Tesla Model 3 (2023) Light Show &amp; USB Exporter" aria-label="Tesla Model 3 Light Show">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+        </svg>
+      </button>
+
+      <button id="btn-studio" class="hud-btn hud-btn-studio" type="button" title="Edit Video Texts &amp; Animations Studio" aria-label="Edit Video Texts and Animations">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 20h9" />
+          <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5z" />
+        </svg>
+      </button>
+
       <button id="btn-export" class="hud-btn" type="button" title="Export Video for Facebook" aria-label="Export Video for Facebook">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <polygon points="23 7 16 12 23 17 23 7" />
@@ -216,6 +253,14 @@
           <polyline points="9 21 3 21 3 15" />
           <line x1="21" y1="3" x2="14" y2="10" />
           <line x1="3" y1="21" x2="10" y2="14" />
+        </svg>
+      </button>
+
+      <button id="btn-tutorial" class="hud-btn hud-btn-guide" type="button" title="Tutorial &amp; Animated Guide" aria-label="Open Tutorial Guide">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" />
+          <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+          <line x1="12" y1="17" x2="12.01" y2="17" />
         </svg>
       </button>
     </div>
@@ -244,7 +289,10 @@
       Tap neon rockets &amp; golden 2027 stars &middot; Avoid red &times;
     </div>
 
-    <button id="btn-exit-game" class="game-exit-btn" type="button">Exit Game</button>
+    <div class="game-hud-right">
+      <button id="btn-game-guide" class="game-exit-btn game-guide-btn" type="button" title="How to Play">? Guide</button>
+      <button id="btn-exit-game" class="game-exit-btn" type="button">Exit Game</button>
+    </div>
   </div>
 
   <!-- Game Over Scorecard Modal -->
@@ -301,13 +349,556 @@
     </div>
   </div>
 
+  <!-- Interactive Animated Tutorial & Visual Guide Modal -->
+  <div id="tutorial-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="tutorial-title">
+    <div class="modal-card tutorial-card">
+      <div class="tutorial-header">
+        <span class="tutorial-badge">INTERACTIVE GUIDE &middot; <span id="tutorial-step-counter">1 / 4</span></span>
+        <button id="btn-close-tutorial" class="tutorial-close-btn" type="button" aria-label="Close Tutorial">&times;</button>
+      </div>
+
+      <div class="tutorial-slides">
+
+        <!-- SLIDE 1: What This App Is For (Animated Mini Cinema) -->
+        <div class="tutorial-slide active" data-slide="0">
+          <h2 id="tutorial-title">Welcome to 2027 — App Overview</h2>
+          <p class="tutorial-lead">
+            A 1-minute interactive New Year light show &amp; arcade game by <strong>Jeffrey Yambao</strong> — built for your
+            <strong>Tesla Model 3 browser</strong>, phones, and <strong>Facebook</strong>.
+          </p>
+
+          <div class="guide-stage guide-cinema" aria-hidden="true">
+            <div class="mini-screen">
+              <div class="mini-aurora"></div>
+              <div class="mini-phase phase-1">
+                <span class="mini-old">2026</span>
+                <span class="mini-arr">&rarr;</span>
+                <span class="mini-new">2027</span>
+              </div>
+              <div class="mini-phase phase-2">
+                <span class="mini-quote-pill">INSPIRING QUOTES</span>
+                <span class="mini-quote-bar"></span>
+                <span class="mini-quote-bar short"></span>
+              </div>
+              <div class="mini-phase phase-3">
+                <div class="mini-ring"><span>10</span></div>
+              </div>
+              <div class="mini-phase phase-4">
+                <span class="mini-burst b1"></span>
+                <span class="mini-burst b2"></span>
+                <span class="mini-finale-text">HAPPY 2027!</span>
+              </div>
+              <div class="mini-progress"><span class="mini-progress-bar"></span></div>
+            </div>
+            <div class="timeline-chips">
+              <span class="t-chip c1">0:00 Intro</span>
+              <span class="t-chip c2">0:08 Quotes</span>
+              <span class="t-chip c3">0:50 Countdown</span>
+              <span class="t-chip c4">1:00 Fireworks</span>
+            </div>
+          </div>
+
+          <p class="tutorial-foot-note">
+            Includes colorful aurora transitions, 4 inspiring quotes, original 124 BPM synth-pop music, a dramatic 10-second countdown, and interactive fireworks.
+          </p>
+        </div>
+
+        <!-- SLIDE 2: 2027 Firework Frenzy Game (Animated Target Guide) -->
+        <div class="tutorial-slide" data-slide="1">
+          <h2>How to Play: 2027 Firework Frenzy</h2>
+          <p class="tutorial-lead">
+            Beat the <strong>30-second clock</strong>! Tap rising targets to build up to a <strong>x5 Combo</strong> multiplier and trigger <strong>FEVER TIME</strong> in the final 8 seconds.
+          </p>
+
+          <div class="guide-targets-grid" aria-hidden="true">
+            <div class="target-demo-card">
+              <div class="demo-visual">
+                <span class="demo-orb demo-rocket"></span>
+                <span class="demo-tap-ring"></span>
+                <span class="demo-pop">+100</span>
+              </div>
+              <strong>Neon Rocket</strong>
+              <span>Tap to burst &amp; chain combos</span>
+            </div>
+
+            <div class="target-demo-card">
+              <div class="demo-visual">
+                <span class="demo-star">2027</span>
+                <span class="demo-tap-ring delay-1"></span>
+                <span class="demo-pop gold delay-1">+200</span>
+              </div>
+              <strong>Golden 2027 Star</strong>
+              <span>Double bonus &amp; gold burst</span>
+            </div>
+
+            <div class="target-demo-card">
+              <div class="demo-visual">
+                <span class="demo-orb demo-supernova">&#10022;</span>
+                <span class="demo-shock"></span>
+                <span class="demo-pop cyan delay-2">CHAIN!</span>
+              </div>
+              <strong>Rainbow Supernova</strong>
+              <span>Pops ALL good targets at once!</span>
+            </div>
+
+            <div class="target-demo-card danger">
+              <div class="demo-visual">
+                <span class="demo-dud">&times;</span>
+                <span class="demo-pop red">AVOID</span>
+              </div>
+              <strong>Red Storm Dud</strong>
+              <span>Don&rsquo;t tap! -75 pts &amp; breaks combo</span>
+            </div>
+          </div>
+
+          <div class="fever-preview" aria-hidden="true">
+            <span class="fever-pill">FINAL 8s &middot; FEVER TIME!</span>
+            <div class="fever-bar"><span class="fever-fill"></span></div>
+          </div>
+        </div>
+
+        <!-- SLIDE 3: Animated Controls & Gestures Guide -->
+        <div class="tutorial-slide" data-slide="2">
+          <h2>Animated Controls &amp; Touch Tips</h2>
+          <p class="tutorial-lead">
+            Tap anywhere to reveal the glass toolbar (it auto-hides after 4 seconds for a clean Tesla display).
+          </p>
+
+          <div class="guide-controls-demo" aria-hidden="true">
+            <div class="hud-spotlight-row">
+              <div class="spot-item s1">
+                <span class="spot-icon gold">&#127918;</span>
+                <strong>Play Game</strong>
+                <span>30s Frenzy</span>
+              </div>
+              <div class="spot-item s2">
+                <span class="spot-icon cyan">&#127925;</span>
+                <strong>Music</strong>
+                <span>124 BPM Synth</span>
+              </div>
+              <div class="spot-item s3">
+                <span class="spot-icon pink">&#127909;</span>
+                <strong>Export HD</strong>
+                <span>1080p MP4</span>
+              </div>
+              <div class="spot-item s4">
+                <span class="spot-icon purple">&#128257;</span>
+                <strong>Loop / Full</strong>
+                <span>Tesla Display</span>
+              </div>
+            </div>
+
+            <div class="gesture-banner">
+              <div class="gesture-tap-demo">
+                <span class="g-dot"></span>
+                <span class="g-ripple r-a"></span>
+                <span class="g-ripple r-b"></span>
+              </div>
+              <div class="gesture-copy">
+                <strong>Interactive Finale Sky</strong>
+                <span>During &ldquo;Happy New Year 2027&rdquo;, tap anywhere on the screen to launch custom fireworks right under your finger!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SLIDE 4: Share on Facebook & Display in Tesla -->
+        <div class="tutorial-slide" data-slide="3">
+          <h2>Tesla Model 3 &amp; Facebook Sharing</h2>
+          <p class="tutorial-lead">
+            Enjoy it full-screen while parked in your Tesla, export a ready-to-post video, and challenge friends on Facebook!
+          </p>
+
+          <div class="guide-flow" aria-hidden="true">
+            <div class="flow-step f1">
+              <div class="flow-circle">1</div>
+              <strong>Export 1080p Video</strong>
+              <span>Click the Video icon to download a clean 1:12 MP4 with music &amp; credit</span>
+            </div>
+            <div class="flow-connector"><span class="flow-pulse"></span></div>
+            <div class="flow-step f2">
+              <div class="flow-circle">2</div>
+              <strong>Post + Share Link</strong>
+              <span>Upload video to Facebook &amp; add your GitHub Pages link in the caption</span>
+            </div>
+            <div class="flow-connector"><span class="flow-pulse delay"></span></div>
+            <div class="flow-step f3">
+              <div class="flow-circle">3</div>
+              <strong>Friends Compete</strong>
+              <span>Tap link in Facebook app, play 2027 Frenzy &amp; paste scores in comments!</span>
+            </div>
+          </div>
+
+          <div class="tutorial-quick-launch">
+            <button id="btn-tut-start-show" class="glass-cta glass-cta-accent" type="button">Start 1-Min 2027 Show</button>
+            <button id="btn-tut-play-game" class="glass-cta glass-cta-gold" type="button">Play 2027 Game Now</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Tutorial Footer Navigation -->
+      <div class="tutorial-footer">
+        <button id="btn-tut-prev" class="tut-nav-btn" type="button">&larr; Back</button>
+        <div class="tutorial-dots" id="tutorial-dots" role="tablist" aria-label="Tutorial slides">
+          <button class="tut-dot active" type="button" data-goto="0" aria-label="Slide 1"></button>
+          <button class="tut-dot" type="button" data-goto="1" aria-label="Slide 2"></button>
+          <button class="tut-dot" type="button" data-goto="2" aria-label="Slide 3"></button>
+          <button class="tut-dot" type="button" data-goto="3" aria-label="Slide 4"></button>
+        </div>
+        <button id="btn-tut-next" class="tut-nav-btn tut-nav-primary" type="button">Next &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2027 Video & Animation Studio Editor Modal -->
+  <div id="studio-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="studio-modal-title">
+    <div class="modal-card studio-card">
+      <div class="studio-header">
+        <div>
+          <span class="tutorial-badge studio-badge">VIDEO &amp; ANIMATION STUDIO</span>
+          <h2 id="studio-modal-title">Customize &amp; Create Your Facebook Video</h2>
+        </div>
+        <button id="btn-close-studio" class="tutorial-close-btn" type="button" aria-label="Close Studio">&times;</button>
+      </div>
+
+      <!-- Quick Preview Jump Toolbar -->
+      <div class="studio-preview-bar" aria-label="Quick Scene Preview">
+        <span class="studio-bar-label">Quick Preview:</span>
+        <button class="studio-chip-btn" type="button" data-preview-sec="1.5">Intro</button>
+        <button class="studio-chip-btn" type="button" data-preview-sec="9.0">Quote 1</button>
+        <button class="studio-chip-btn" type="button" data-preview-sec="19.0">Quote 2</button>
+        <button class="studio-chip-btn" type="button" data-preview-sec="29.0">Quote 3</button>
+        <button class="studio-chip-btn" type="button" data-preview-sec="39.0">Quote 4</button>
+        <button class="studio-chip-btn" type="button" data-preview-sec="50.2">Countdown</button>
+        <button class="studio-chip-btn" type="button" data-preview-sec="61.0">Finale</button>
+      </div>
+
+      <!-- Studio Tabs -->
+      <div class="studio-tabs" role="tablist">
+        <button class="studio-tab active" type="button" data-tab="texts" role="tab">Texts &amp; Credit</button>
+        <button class="studio-tab" type="button" data-tab="quotes" role="tab">Quotes &amp; Transitions</button>
+        <button class="studio-tab" type="button" data-tab="animations" role="tab">Animations &amp; Music</button>
+        <button class="studio-tab" type="button" data-tab="share" role="tab">Save &amp; Facebook Video</button>
+      </div>
+
+      <div class="studio-body">
+
+        <!-- TAB 1: Texts & Credit -->
+        <div class="studio-panel active" data-panel="texts">
+          <div class="studio-grid-2">
+            <label class="studio-field">
+              <span>Intro Top Badge</span>
+              <input id="ed-intro-badge" type="text" maxlength="60" />
+            </label>
+            <div class="studio-year-pair">
+              <label class="studio-field">
+                <span>Old Year</span>
+                <input id="ed-old-year" type="text" maxlength="10" />
+              </label>
+              <label class="studio-field">
+                <span>New Year</span>
+                <input id="ed-new-year" type="text" maxlength="10" />
+              </label>
+            </div>
+            <label class="studio-field">
+              <span>Intro Headline</span>
+              <input id="ed-intro-headline" type="text" maxlength="80" />
+            </label>
+            <label class="studio-field">
+              <span>Intro Subtitle</span>
+              <input id="ed-intro-sub" type="text" maxlength="120" />
+            </label>
+            <label class="studio-field">
+              <span>Bridge Kicker (0:47)</span>
+              <input id="ed-bridge-kicker" type="text" maxlength="60" />
+            </label>
+            <label class="studio-field">
+              <span>Bridge Title (0:47)</span>
+              <input id="ed-bridge-title" type="text" maxlength="60" />
+            </label>
+            <label class="studio-field">
+              <span>Countdown Label (0:50)</span>
+              <input id="ed-countdown-label" type="text" maxlength="60" />
+            </label>
+            <label class="studio-field">
+              <span>10 Countdown Words (comma-separated)</span>
+              <input id="ed-countdown-words" type="text" maxlength="180" />
+            </label>
+            <label class="studio-field">
+              <span>Finale Top Eyebrow (1:00)</span>
+              <input id="ed-finale-eyebrow" type="text" maxlength="60" />
+            </label>
+            <label class="studio-field">
+              <span>Finale Main Title</span>
+              <input id="ed-finale-title" type="text" maxlength="60" />
+            </label>
+            <label class="studio-field studio-span-2">
+              <span>Finale Closing Message</span>
+              <textarea id="ed-finale-message" rows="2" maxlength="180"></textarea>
+            </label>
+            <label class="studio-field studio-span-2">
+              <span>Creator Credit (Shown at End &amp; in Exported Video)</span>
+              <input id="ed-creator-name" type="text" maxlength="60" placeholder="Jeffrey Yambao" />
+            </label>
+          </div>
+        </div>
+
+        <!-- TAB 2: Quotes & Transitions -->
+        <div class="studio-panel" data-panel="quotes">
+          <div class="studio-quotes-list" id="studio-quotes-list">
+            <!-- Populated cleanly for Quotes 1-4 -->
+            <div class="studio-quote-card" data-qidx="0">
+              <div class="studio-q-head">
+                <strong>Quote 1 (0:08 &ndash; 0:18)</strong>
+                <select class="ed-q-trans" aria-label="Quote 1 Transition">
+                  <option value="quote-enter-rise">Rise Up</option>
+                  <option value="quote-enter-bloom">Zoom Bloom</option>
+                  <option value="quote-enter-glide">Lateral Glide</option>
+                  <option value="quote-enter-prism">Prism Reveal</option>
+                </select>
+              </div>
+              <div class="studio-grid-2">
+                <label class="studio-field"><span>Chapter Pill</span><input class="ed-q-chapter" type="text" maxlength="60" /></label>
+                <label class="studio-field"><span>Author</span><input class="ed-q-author" type="text" maxlength="60" /></label>
+                <label class="studio-field studio-span-2"><span>Quote Text</span><textarea class="ed-q-text" rows="2" maxlength="220"></textarea></label>
+              </div>
+            </div>
+
+            <div class="studio-quote-card" data-qidx="1">
+              <div class="studio-q-head">
+                <strong>Quote 2 (0:18 &ndash; 0:28)</strong>
+                <select class="ed-q-trans" aria-label="Quote 2 Transition">
+                  <option value="quote-enter-rise">Rise Up</option>
+                  <option value="quote-enter-bloom">Zoom Bloom</option>
+                  <option value="quote-enter-glide">Lateral Glide</option>
+                  <option value="quote-enter-prism">Prism Reveal</option>
+                </select>
+              </div>
+              <div class="studio-grid-2">
+                <label class="studio-field"><span>Chapter Pill</span><input class="ed-q-chapter" type="text" maxlength="60" /></label>
+                <label class="studio-field"><span>Author</span><input class="ed-q-author" type="text" maxlength="60" /></label>
+                <label class="studio-field studio-span-2"><span>Quote Text</span><textarea class="ed-q-text" rows="2" maxlength="220"></textarea></label>
+              </div>
+            </div>
+
+            <div class="studio-quote-card" data-qidx="2">
+              <div class="studio-q-head">
+                <strong>Quote 3 (0:28 &ndash; 0:38)</strong>
+                <select class="ed-q-trans" aria-label="Quote 3 Transition">
+                  <option value="quote-enter-rise">Rise Up</option>
+                  <option value="quote-enter-bloom">Zoom Bloom</option>
+                  <option value="quote-enter-glide">Lateral Glide</option>
+                  <option value="quote-enter-prism">Prism Reveal</option>
+                </select>
+              </div>
+              <div class="studio-grid-2">
+                <label class="studio-field"><span>Chapter Pill</span><input class="ed-q-chapter" type="text" maxlength="60" /></label>
+                <label class="studio-field"><span>Author</span><input class="ed-q-author" type="text" maxlength="60" /></label>
+                <label class="studio-field studio-span-2"><span>Quote Text</span><textarea class="ed-q-text" rows="2" maxlength="220"></textarea></label>
+              </div>
+            </div>
+
+            <div class="studio-quote-card" data-qidx="3">
+              <div class="studio-q-head">
+                <strong>Quote 4 (0:38 &ndash; 0:47)</strong>
+                <select class="ed-q-trans" aria-label="Quote 4 Transition">
+                  <option value="quote-enter-rise">Rise Up</option>
+                  <option value="quote-enter-bloom">Zoom Bloom</option>
+                  <option value="quote-enter-glide">Lateral Glide</option>
+                  <option value="quote-enter-prism">Prism Reveal</option>
+                </select>
+              </div>
+              <div class="studio-grid-2">
+                <label class="studio-field"><span>Chapter Pill</span><input class="ed-q-chapter" type="text" maxlength="60" /></label>
+                <label class="studio-field"><span>Author</span><input class="ed-q-author" type="text" maxlength="60" /></label>
+                <label class="studio-field studio-span-2"><span>Quote Text</span><textarea class="ed-q-text" rows="2" maxlength="220"></textarea></label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: Animations & Music -->
+        <div class="studio-panel" data-panel="animations">
+          <div class="studio-section-title">Color Theme Preset</div>
+          <div class="theme-picker-grid" id="theme-picker-grid">
+            <button class="theme-card" type="button" data-theme="cyber-aurora">
+              <span class="theme-swatches"><i style="background:#00f5d4"></i><i style="background:#7b2cbf"></i><i style="background:#ff4d94"></i></span>
+              <strong>Cyber Aurora</strong>
+            </button>
+            <button class="theme-card" type="button" data-theme="royal-gold">
+              <span class="theme-swatches"><i style="background:#ffd166"></i><i style="background:#f59e0b"></i><i style="background:#fef08a"></i></span>
+              <strong>Royal Gold</strong>
+            </button>
+            <button class="theme-card" type="button" data-theme="neon-sunset">
+              <span class="theme-swatches"><i style="background:#ff4d94"></i><i style="background:#ff7b00"></i><i style="background:#a855f7"></i></span>
+              <strong>Neon Sunset</strong>
+            </button>
+            <button class="theme-card" type="button" data-theme="emerald-galaxy">
+              <span class="theme-swatches"><i style="background:#34d399"></i><i style="background:#00bbf9"></i><i style="background:#4ade80"></i></span>
+              <strong>Emerald Galaxy</strong>
+            </button>
+            <button class="theme-card" type="button" data-theme="rainbow-prism">
+              <span class="theme-swatches"><i style="background:#ff4d94"></i><i style="background:#ffd166"></i><i style="background:#00f5d4"></i></span>
+              <strong>Rainbow Prism</strong>
+            </button>
+          </div>
+
+          <div class="studio-sliders-grid">
+            <label class="studio-slider-row">
+              <span class="slider-top"><span>Aurora Wave Speed</span><strong id="val-aurora-speed">1.0x</strong></span>
+              <input id="ed-aurora-speed" type="range" min="0.4" max="2.4" step="0.1" value="1.0" />
+            </label>
+
+            <label class="studio-slider-row">
+              <span class="slider-top"><span>Stars &amp; Bokeh Density</span><strong id="val-particle-density">1.0x</strong></span>
+              <input id="ed-particle-density" type="range" min="0.5" max="2.0" step="0.1" value="1.0" />
+            </label>
+
+            <label class="studio-slider-row">
+              <span class="slider-top"><span>Fireworks Intensity</span><strong id="val-fireworks-intensity">1.0x</strong></span>
+              <input id="ed-fireworks-intensity" type="range" min="0.5" max="2.0" step="0.1" value="1.0" />
+            </label>
+
+            <label class="studio-slider-row">
+              <span class="slider-top"><span>Catchy Music Tempo</span><strong id="val-music-bpm">124 BPM</strong></span>
+              <input id="ed-music-bpm" type="range" min="104" max="140" step="2" value="124" />
+            </label>
+          </div>
+
+          <div class="studio-toggles-row">
+            <label class="studio-toggle">
+              <input id="ed-confetti" type="checkbox" checked />
+              <span>Celebration Confetti in Finale</span>
+            </label>
+            <label class="studio-toggle">
+              <input id="ed-export-music" type="checkbox" checked />
+              <span>Include Catchy Music in Exported Video</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- TAB 4: Save, Share & Create Facebook Video -->
+        <div class="studio-panel" data-panel="share">
+          <div class="share-tools-grid">
+            <div class="share-tool-box highlight">
+              <h3>1. Create &amp; Download Facebook Video</h3>
+              <p>Saves all your custom texts, quotes, theme, animation speeds, music tempo, and credit, then records a clean 1080p HD video (1:12) ready to upload directly to Facebook.</p>
+              <button id="btn-studio-create-video" class="glass-cta glass-cta-accent" type="button">Create Facebook Video (1080p HD)</button>
+            </div>
+
+            <div class="share-tool-box">
+              <h3>2. Share Custom Interactive Link</h3>
+              <p>Copies a custom URL containing your edited texts, theme &amp; credit so Facebook friends can watch your personalized show and play the 2027 game!</p>
+              <button id="btn-studio-copy-link" class="glass-cta glass-cta-gold" type="button">Copy Custom Link for Facebook</button>
+            </div>
+
+            <div class="share-tool-box">
+              <h3>3. Save / Load Project File</h3>
+              <p>Your edits auto-save in this browser. You can also export a backup <code>.json</code> file or load a saved project anytime.</p>
+              <div class="share-btn-row">
+                <button id="btn-studio-download-json" class="tut-nav-btn" type="button">Save .JSON File</button>
+                <button id="btn-studio-import-json" class="tut-nav-btn" type="button">Load .JSON File</button>
+                <input id="input-import-json" type="file" accept="application/json,.json" class="hidden" />
+              </div>
+            </div>
+
+            <div class="share-tool-box">
+              <h3>4. Reset to Original</h3>
+              <p>Restore the default 2027 quotes, animations, and Jeffrey Yambao defaults.</p>
+              <button id="btn-studio-reset" class="tut-nav-btn danger-btn" type="button">Reset Defaults</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Studio Persistent Footer -->
+      <div class="studio-footer">
+        <button id="btn-studio-save" class="tut-nav-btn tut-nav-primary" type="button">Save &amp; Apply Changes</button>
+        <button id="btn-studio-apply-video" class="glass-cta glass-cta-accent studio-cta-sm" type="button">Save &amp; Create Video</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tesla Model 3 (2023) Live Browser Light Show HUD -->
+  <div id="lightshow-hud" class="lightshow-hud hidden" aria-label="Tesla Model 3 Light Show Controls">
+    <div class="ls-hud-left">
+      <span class="ls-pill-badge">MODEL 3 &middot; 2023 LIGHT SHOW</span>
+      <span class="ls-timer" id="ls-timer">00:00 / 01:12</span>
+    </div>
+    <div class="ls-hud-actions">
+      <button id="btn-ls-play-pause" class="ls-ctrl-btn" type="button">Pause</button>
+      <button id="btn-ls-restart" class="ls-ctrl-btn" type="button">Restart</button>
+      <button id="btn-ls-cabin-sync" class="ls-ctrl-btn active" type="button" aria-pressed="true">Cabin Sync: ON</button>
+      <button id="btn-ls-open-usb" class="ls-ctrl-btn ls-ctrl-usb" type="button">Export USB (.fseq + .wav)</button>
+      <button id="btn-ls-exit" class="ls-ctrl-btn ls-ctrl-exit" type="button">Exit</button>
+    </div>
+  </div>
+
+  <!-- Tesla Model 3 (2023) Custom Light Show USB Exporter Modal -->
+  <div id="lightshow-usb-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="ls-usb-title">
+    <div class="modal-card ls-usb-card">
+      <div class="studio-header">
+        <div>
+          <span class="tutorial-badge ls-usb-badge">TESLA TOYBOX &middot; MODEL 3 (2023)</span>
+          <h2 id="ls-usb-title">Export Real Car Light Show for USB</h2>
+        </div>
+        <button id="btn-close-ls-usb" class="tutorial-close-btn" type="button" aria-label="Close Tesla USB Exporter">&times;</button>
+      </div>
+
+      <div class="ls-spec-strip" id="ls-spec-strip">
+        FSEQ v2.0 Uncompressed &middot; 48 Channels &middot; 20ms (50fps) &middot; 44.1 kHz Stereo WAV &middot; Validated &#10003;
+      </div>
+
+      <div class="studio-toggles-row">
+        <label class="studio-toggle">
+          <input id="ls-opt-closures" type="checkbox" checked />
+          <span>Dance Windows, Mirrors &amp; Charge Port Rainbow LED</span>
+        </label>
+        <label class="studio-toggle">
+          <input id="ls-opt-trunk" type="checkbox" checked />
+          <span>Dance Power Trunk (uncheck in low garages)</span>
+        </label>
+      </div>
+
+      <div class="ls-download-grid">
+        <button id="btn-ls-download-zip" class="glass-cta glass-cta-tesla ls-dl-primary" type="button">
+          Download Ready-to-USB ZIP (LightShow/ folder)
+        </button>
+        <div class="ls-dl-secondary-row">
+          <button id="btn-ls-download-fseq" class="tut-nav-btn" type="button">Download lightshow.fseq</button>
+          <button id="btn-ls-download-wav" class="tut-nav-btn" type="button">Download lightshow.wav (44.1kHz)</button>
+        </div>
+        <p class="ls-export-status" id="ls-export-status">
+          Synced to your current Studio tempo (124 BPM) &amp; 1:12 2027 choreography.
+        </p>
+      </div>
+
+      <div class="ls-steps-box">
+        <h3>How to Play on Your 2023 Tesla Model 3</h3>
+        <ol class="ls-steps-list">
+          <li><strong>Browser Mode (Instant):</strong> Open this site on your 2023 Model 3 browser in Park (or bookmark <code>?mode=lightshow</code>) and turn on <strong>Cabin Sync</strong> + audio for a full-screen cabin light show.</li>
+          <li><strong>Real Exterior Car Light Show (USB):</strong> Format a USB drive as <code>exFAT</code> or <code>FAT32</code> (separate from TeslaCam/Sentry).</li>
+          <li>Unzip and copy the <code>LightShow</code> folder to the root of your USB drive (<code>/LightShow/lightshow.fseq</code> &amp; <code>/LightShow/lightshow.wav</code>).</li>
+          <li>Plug into the glovebox USB-A port, then open <strong>Toybox &rarr; Light Show &rarr; Schedule Show &rarr; Custom Show</strong>, tap Confirm, exit, and close all doors!</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Toast Feedback -->
+  <div id="toast-pill" class="toast-pill hidden" role="status" aria-live="polite">Saved!</div>
+
   <!-- Ultra-slim Luminous Progress Bar -->
   <div class="progress-track" aria-hidden="true">
     <div class="progress-fill" id="progress-fill"></div>
   </div>
 
+  <script src="studio.js"></script>
   <script src="music.js"></script>
   <script src="game.js"></script>
+  <script src="tesla-lightshow.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
