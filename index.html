@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#050714" />
+  <title>Welcome 2027 — Celebration &amp; Firework Frenzy Game | Jeffrey Yambao</title>
+
+  <!-- Facebook / Open Graph Link Preview Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Welcome 2027 — Interactive Celebration &amp; Firework Game!" />
+  <meta property="og:description" content="Watch the 1-minute 2027 light show with inspiring quotes, catchy music, and countdown — then play 2027 Firework Frenzy and beat the high score! Created by Jeffrey Yambao." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Welcome 2027 — Interactive Celebration &amp; Firework Game!" />
+  <meta name="twitter:description" content="1-minute animated New Year 2027 show + interactive Firework Frenzy mini-game. Created by Jeffrey Yambao." />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Dynamic ambient color wash layer -->
+  <div id="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- High-FPS Canvas for Aurora, Starfield, Bokeh, Shockwaves, Fireworks, Confetti & Game -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle vignette for legibility on bright car & phone screens -->
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- Main Choreographed Stage -->
+  <main id="stage" role="main">
+
+    <!-- ACT 0: INTRO (0:00 - 0:07.5) -->
+    <section id="scene-intro" class="scene" aria-label="Welcome 2027 Intro">
+      <div class="eyebrow-pill">
+        <span class="pulse-dot"></span>
+        <span>NEW YEAR CELEBRATION</span>
+      </div>
+      <div class="intro-year-morph">
+        <span class="year-old">2026</span>
+        <span class="year-arrow" aria-hidden="true">&rarr;</span>
+        <span class="year-new">2027</span>
+      </div>
+      <h1 class="intro-headline">A New Horizon Awaits</h1>
+      <div class="luminous-divider"></div>
+      <p class="intro-sub">Sit back, relax, and step into an extraordinary year.</p>
+    </section>
+
+    <!-- ACTS 1-4: INSPIRING QUOTES (0:07.5 - 0:47.0) -->
+    <section id="scene-quote" class="scene" aria-label="Inspiring Quote">
+      <div class="chapter-badge" id="quote-chapter">CHAPTER I &middot; DREAM</div>
+      <div class="quote-frame">
+        <div class="quote-mark" aria-hidden="true">&ldquo;</div>
+        <blockquote class="quote-text" id="quote-text"></blockquote>
+        <div class="quote-divider"></div>
+        <cite class="quote-author" id="quote-author"></cite>
+      </div>
+    </section>
+
+    <!-- ACT 5: ANTICIPATION BRIDGE (0:47.0 - 0:50.0) -->
+    <section id="scene-bridge" class="scene" aria-label="Get Ready">
+      <div class="bridge-rings" aria-hidden="true">
+        <span class="ring r1"></span>
+        <span class="ring r2"></span>
+        <span class="ring r3"></span>
+      </div>
+      <p class="bridge-kicker">THE MOMENT HAS ARRIVED</p>
+      <h2 class="bridge-title">Get Ready for <span class="gradient-text">2027</span></h2>
+    </section>
+
+    <!-- ACT 6: FINAL 10-SECOND COUNTDOWN (0:50.0 - 1:00.0) -->
+    <section id="scene-countdown" class="scene" aria-label="Countdown to 2027">
+      <p class="countdown-label">COUNTING DOWN TO 2027</p>
+      <div class="countdown-dial">
+        <svg class="countdown-svg" viewBox="0 0 260 260" aria-hidden="true">
+          <defs>
+            <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" id="grad-stop-1" stop-color="#00f5d4" />
+              <stop offset="50%" id="grad-stop-2" stop-color="#9b5de5" />
+              <stop offset="100%" id="grad-stop-3" stop-color="#f15bb5" />
+            </linearGradient>
+          </defs>
+          <circle class="dial-track" cx="130" cy="130" r="114" />
+          <circle class="dial-progress" id="dial-progress" cx="130" cy="130" r="114" />
+        </svg>
+        <div class="countdown-number-wrap">
+          <span class="countdown-number" id="countdown-number">10</span>
+        </div>
+      </div>
+      <div class="countdown-word" id="countdown-word">DREAM</div>
+    </section>
+
+    <!-- ACT 7: GRAND FINALE (1:00+) -->
+    <section id="scene-finale" class="scene" aria-label="Happy New Year 2027">
+      <div class="finale-eyebrow">WELCOME TO THE FUTURE</div>
+      <h1 class="finale-title">HAPPY NEW YEAR</h1>
+      <div class="finale-year" data-text="2027">2027</div>
+      <p class="finale-message">
+        May your year shine with bold dreams, boundless joy, and unforgettable miles ahead.
+      </p>
+
+      <div class="creator-credit">
+        <span class="credit-spark" aria-hidden="true">&#10022;</span>
+        <span>Created by <strong>Jeffrey Yambao</strong></span>
+        <span class="credit-spark" aria-hidden="true">&#10022;</span>
+      </div>
+
+      <div class="finale-actions">
+        <button id="btn-finale-game" class="glass-cta glass-cta-gold" type="button">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="6" width="20" height="12" rx="4" />
+            <path d="M6 12h4M8 10v4" />
+            <circle cx="15" cy="11" r="1" fill="currentColor" />
+            <circle cx="17.5" cy="13" r="1" fill="currentColor" />
+          </svg>
+          <span>Play 2027 Game</span>
+        </button>
+
+        <button id="btn-finale-replay" class="glass-cta" type="button">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+          <span>Replay Show</span>
+        </button>
+
+        <button id="btn-finale-export" class="glass-cta glass-cta-accent" type="button">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="23 7 16 12 23 17 23 7" />
+            <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+          </svg>
+          <span>Export Video</span>
+        </button>
+      </div>
+      <div class="finale-live-clock" id="finale-live-clock" aria-live="polite"></div>
+    </section>
+
+  </main>
+
+  <!-- Floating Music Unlock Prompt (auto-hides once tapped) -->
+  <button id="music-unlock-pill" class="music-unlock-pill" type="button">
+    <span class="music-bars" aria-hidden="true">
+      <i></i><i></i><i></i>
+    </span>
+    <span>Tap for Catchy Celebration Music</span>
+  </button>
+
+  <!-- Auto-hiding Tesla & Mobile HUD -->
+  <header id="hud" class="hud visible" aria-label="Playback Controls">
+    <div class="hud-left">
+      <span class="hud-brand">2027</span>
+      <span class="hud-timer" id="hud-timer">00:00 / 01:00</span>
+    </div>
+    <div class="hud-controls">
+      <button id="btn-play-game" class="hud-btn hud-btn-game" type="button" title="Play 2027 Firework Frenzy Game" aria-label="Play 2027 Game">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="6" width="20" height="12" rx="4" />
+          <path d="M6 12h4M8 10v4" />
+          <circle cx="15" cy="11" r="1" fill="currentColor" />
+          <circle cx="17.5" cy="13" r="1" fill="currentColor" />
+        </svg>
+      </button>
+
+      <button id="btn-play-pause" class="hud-btn" type="button" title="Play or Pause" aria-label="Play or Pause">
+        <svg id="icon-pause" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+          <rect x="6" y="4" width="4" height="16" rx="1.2" />
+          <rect x="14" y="4" width="4" height="16" rx="1.2" />
+        </svg>
+        <svg id="icon-play" class="hidden" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+          <polygon points="6,4 20,12 6,20" />
+        </svg>
+      </button>
+
+      <button id="btn-restart" class="hud-btn" type="button" title="Restart 1-Minute Show" aria-label="Restart">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+          <path d="M3 3v5h5" />
+        </svg>
+      </button>
+
+      <button id="btn-sound" class="hud-btn" type="button" title="Toggle Celebration Music" aria-label="Toggle Music" aria-pressed="false">
+        <svg id="icon-sound-off" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+          <line x1="23" y1="9" x2="17" y2="15" />
+          <line x1="17" y1="9" x2="23" y2="15" />
+        </svg>
+        <svg id="icon-sound-on" class="hidden" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+        </svg>
+      </button>
+
+      <button id="btn-export" class="hud-btn" type="button" title="Export Video for Facebook" aria-label="Export Video for Facebook">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="23 7 16 12 23 17 23 7" />
+          <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+        </svg>
+      </button>
+
+      <button id="btn-loop" class="hud-btn" type="button" title="Toggle Auto-Loop" aria-label="Toggle Auto-Loop" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="17 1 21 5 17 9" />
+          <path d="M3 11V9a4 4 0 0 1 4-4h14" />
+          <polyline points="7 23 3 19 7 15" />
+          <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+        </svg>
+      </button>
+
+      <button id="btn-fullscreen" class="hud-btn" type="button" title="Toggle Fullscreen" aria-label="Toggle Fullscreen">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 3 21 3 21 9" />
+          <polyline points="9 21 3 21 3 15" />
+          <line x1="21" y1="3" x2="14" y2="10" />
+          <line x1="3" y1="21" x2="10" y2="14" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Embedded Game HUD (only visible during 2027 Firework Frenzy) -->
+  <div id="game-hud" class="game-hud hidden" aria-label="2027 Firework Frenzy HUD">
+    <div class="game-stat-pill">
+      <div class="game-stat">
+        <span class="game-stat-label">SCORE</span>
+        <span class="game-stat-value" id="game-score">0</span>
+      </div>
+      <div class="game-stat-sep"></div>
+      <div class="game-stat">
+        <span class="game-stat-label">COMBO</span>
+        <span class="game-stat-value game-combo-val" id="game-combo">x1</span>
+      </div>
+      <div class="game-stat-sep"></div>
+      <div class="game-stat">
+        <span class="game-stat-label">TIME</span>
+        <span class="game-stat-value game-time-val" id="game-time">30s</span>
+      </div>
+    </div>
+
+    <div class="game-tip-banner" id="game-tip-banner">
+      Tap neon rockets &amp; golden 2027 stars &middot; Avoid red &times;
+    </div>
+
+    <button id="btn-exit-game" class="game-exit-btn" type="button">Exit Game</button>
+  </div>
+
+  <!-- Game Over Scorecard Modal -->
+  <div id="game-over-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="game-over-title">
+    <div class="modal-card game-over-card">
+      <div class="game-rank-pill" id="game-over-rank">2027 STAR CHAMPION</div>
+      <h2 id="game-over-title">Time&rsquo;s Up! Happy 2027!</h2>
+      <div class="game-final-score" id="game-over-score">0</div>
+      <div class="game-stats-grid">
+        <div class="game-mini-stat">
+          <span>BEST</span>
+          <strong id="game-over-best">0</strong>
+        </div>
+        <div class="game-mini-stat">
+          <span>MAX COMBO</span>
+          <strong id="game-over-combo">x1</strong>
+        </div>
+        <div class="game-mini-stat">
+          <span>POPPED</span>
+          <strong id="game-over-popped">0</strong>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button id="btn-copy-score" class="glass-cta glass-cta-gold" type="button">Copy Score for Facebook</button>
+        <button id="btn-game-again" class="glass-cta glass-cta-accent" type="button">Play Again</button>
+        <button id="btn-game-to-show" class="glass-cta" type="button">Watch 1-Min Show</button>
+      </div>
+      <p class="game-credit-foot">Created by Jeffrey Yambao</p>
+    </div>
+  </div>
+
+  <!-- Live Recording Indicator (only visible while exporting video) -->
+  <div id="rec-banner" class="rec-banner hidden" role="status" aria-live="polite">
+    <span class="rec-dot" aria-hidden="true"></span>
+    <span id="rec-status-text">REC 00:00 / 01:12 &middot; 1080p HD</span>
+    <button id="btn-stop-rec" class="rec-stop-btn" type="button">Stop &amp; Save</button>
+  </div>
+
+  <!-- Export Video for Facebook Modal -->
+  <div id="export-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="export-modal-title">
+    <div class="modal-card">
+      <h2 id="export-modal-title">Export Video for Facebook</h2>
+      <p class="modal-desc">
+        Records the complete <strong>1-minute celebration + 12-second fireworks finale</strong> in crisp
+        <strong>1080p HD</strong> with the original catchy synth-pop music and
+        <strong>&ldquo;Created by Jeffrey Yambao&rdquo;</strong> end credit — no buttons or browser UI included.
+        Keep this browser tab visible while recording.
+      </p>
+      <div class="modal-meta" id="export-format-note">Format: MP4 / WebM (Facebook-ready, 1920&times;1080, 1:12)</div>
+      <div class="modal-actions">
+        <button id="btn-cancel-export" class="glass-cta" type="button">Cancel</button>
+        <button id="btn-start-export" class="glass-cta glass-cta-accent" type="button">Start Recording (1:12)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ultra-slim Luminous Progress Bar -->
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progress-fill"></div>
+  </div>
+
+  <script src="music.js"></script>
+  <script src="game.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
